@@ -4,7 +4,7 @@ A backend service that handles media uploads, auto-messaging, and guest user man
 
 ## Features
 
-- **Media Management**: Upload and store files using Google Cloud Storage
+- **Media Management**: Upload and store files using a Railway Bucket
 - **Auto Messaging**: AI-powered automated responses using Gemini API
 - **Docker Support**: Containerized deployment
 - **CI/CD Pipeline**: Automated deployment to Google Cloud Platform
@@ -12,7 +12,7 @@ A backend service that handles media uploads, auto-messaging, and guest user man
 ## Tech Stack
 
 - Node.js & Express
-- Google Cloud Storage
+- Railway Bucket (S3-compatible object storage)
 - Firebase Admin SDK
 - Google Gemini API
 - Docker
@@ -30,7 +30,7 @@ whatsapp-backend/
 ├── services/
 │   ├── storage.service.js
 ├── sdks/
-│   ├── gcp.sdk.js
+│   ├── railway.sdk.js
 │   ├── firestore.sdk.js
 ├── .env
 ├── .gitignore
@@ -43,7 +43,7 @@ whatsapp-backend/
 
 - Node.js (v20 or later)
 - Docker
-- Google Cloud Platform account
+- Railway account with a Bucket
 - Firebase account
 
 ## Environment Variables
@@ -52,9 +52,11 @@ Create a `.env` file in the root directory with the following variables:
 
 ```env
 PORT=3000
-GCP_PROJECT_ID=your_project_id
-GCP_BUCKET_NAME=your_bucket_name
-GCS_SA_KEY_STRING=your_gcp_service_account_key
+RAILWAY_BUCKET_ENDPOINT=your_bucket_s3_endpoint
+RAILWAY_BUCKET_REGION=us-east-1
+RAILWAY_BUCKET_NAME=your_bucket_name
+RAILWAY_BUCKET_ACCESS_KEY_ID=your_bucket_access_key
+RAILWAY_BUCKET_SECRET_ACCESS_KEY=your_bucket_secret_key
 FIREBASE_SA_KEY_STRING=your_firebase_service_account_key
 GEMINI_API_KEY=your_gemini_api_key
 ```
@@ -92,7 +94,8 @@ docker run -p 3000:3000 --env-file .env -d whatsapp-backend
 ## API Endpoints
 
 ### Media Upload
-- `POST /media/upload`: Upload a file to Google Cloud Storage
+- `POST /media/upload`: Upload a file to the Railway Bucket. Returns a `filePath` served by this API.
+- `GET /media/files/:fileName`: Stream an uploaded file from the Railway Bucket.
 
 ### Auto Message
 - `POST /auto-message/generate`: Generate AI response for a chat room
@@ -107,7 +110,7 @@ The project uses GitHub Actions for CI/CD. On push to the main branch:
 ## Security
 
 - Environment variable protection
-- Google Cloud IAM integration
+- Railway Bucket credentials are stored in environment variables
 
 ## Contributing
 
