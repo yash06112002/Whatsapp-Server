@@ -1,8 +1,10 @@
-import { configDotenv } from "dotenv";
+import { configDotenv } from 'dotenv';
 configDotenv();
 
 export const storageConfig = {
-    projectId: process.env.GCP_PROJECT_ID,
-    bucketName: process.env.GCP_BUCKET_NAME,
-    credentials: JSON.parse(process.env.GCS_SA_KEY_STRING),
+    endpoint: process.env.RAILWAY_BUCKET_ENDPOINT,
+    region: process.env.RAILWAY_BUCKET_REGION || 'us-east-1',
+    bucketName: process.env.RAILWAY_BUCKET_NAME,
+    accessKeyId: process.env.RAILWAY_BUCKET_ACCESS_KEY_ID,
+    secretAccessKey: process.env.RAILWAY_BUCKET_SECRET_ACCESS_KEY,
 };
